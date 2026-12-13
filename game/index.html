@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Hollow — The Lantern Maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>STARFALL HOLLOW</h1>
+        <p id="level-name">Grove 1 · First Light</p>
+      </div>
+    </div>
+    <div class="chips" role="status" aria-label="Run statistics">
+      <div class="chip"><span class="chip-label">TIME</span><strong id="hud-time">0:00.0</strong></div>
+      <div class="chip"><span class="chip-label">STEPS</span><strong id="hud-steps">0</strong></div>
+      <div class="chip shard-chip"><span class="chip-label">◆ SHARDS</span><strong id="hud-shards">0 / 3</strong></div>
+      <div class="chip"><span class="chip-label">SCORE</span><strong id="hud-score">0</strong></div>
+      <div class="chip par-chip"><span class="chip-label">PAR</span><strong id="hud-par">—</strong></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap" aria-label="Maze">
+      <canvas id="board" width="920" height="672"></canvas>
+      <div id="toast" aria-live="polite"></div>
+      <div id="overlay">
+        <div class="overlay-card">
+          <p class="eyebrow">A LANTERN-MAZE ADVENTURE</p>
+          <h2 id="overlay-title">Starfall<br>Hollow</h2>
+          <p id="overlay-text">Dusk has folded the hedge-maze shut. Carry your lantern through
+          eight glowing groves, gather the three moon shards hidden in each, outwit the
+          shades, and step through the golden gate before the stars go out.</p>
+          <div id="overlay-stats"></div>
+          <button id="overlay-button" type="button">▶&nbsp; Enter the maze</button>
+          <p class="controls-line"><kbd>W A S D</kbd> / <kbd>←↑↓→</kbd> walk &nbsp;·&nbsp; click a tile to stroll there
+          &nbsp;·&nbsp; <kbd>Shift</kbd> dash &nbsp;·&nbsp; <kbd>Space</kbd> lantern flare</p>
+        </div>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="panel map-panel">
+        <div class="panel-head"><h3>Trail map</h3><span id="map-pct">0% explored</span></div>
+        <canvas id="minimap" width="252" height="148"></canvas>
+        <p class="panel-note">The map fills in as you explore. Unexplored grove stays dark.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h3>✦ Objective</h3></div>
+        <ul class="legend">
+          <li><span class="swatch gate"></span><span>Reach the <b>golden gate</b></span></li>
+          <li><span class="swatch shard"></span><span>Gather <b>3 moon shards</b> for a top grade</span></li>
+          <li><span class="swatch shade"></span><span>Shades cost <b>+5s</b>, back to start</span></li>
+          <li><span class="swatch thorn"></span><span>Thorn patches cost <b>+3s</b></span></li>
+        </ul>
+        <div class="meter-label"><span>Lantern flare</span><span id="flare-label">ready</span></div>
+        <div class="meter"><div id="flare-fill"></div></div>
+        <div class="meter-label"><span>Dash stamina</span><span id="dash-label">full</span></div>
+        <div class="meter dash-meter"><div id="dash-fill"></div></div>
+      </section>
+
+      <section class="panel buttons-panel">
+        <button id="btn-hint" type="button">💡 Hint path <small>−150 pts</small></button>
+        <button id="btn-flare" type="button">✨ Lantern flare <small>Space</small></button>
+        <button id="btn-restart" type="button">↺ Restart grove <small>R</small></button>
+        <div class="button-row">
+          <button id="btn-pause" type="button">⏸ Pause</button>
+          <button id="btn-sound" type="button">🔊 Sound</button>
+          <button id="btn-new" type="button">🎲 New seed</button>
+        </div>
+        <p class="seed-line">Seed <span id="seed-value">—</span> · best grade <span id="best-grade">—</span></p>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span><kbd>WASD</kbd> walk</span><span><kbd>Click</kbd> pathfind</span>
+    <span><kbd>Shift</kbd> dash</span><span><kbd>Space</kbd> flare stuns shades</span>
+    <span><kbd>H</kbd> hint</span><span><kbd>P</kbd> pause</span><span><kbd>M</kbd> mute</span>
+    <span class="foot-goal">Wrong turns cost time — every run is timed, counted and graded S / A / B / C.</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

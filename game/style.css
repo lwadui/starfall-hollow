@@ -1,0 +1,169 @@
+/* Starfall Hollow — page layout, HUD chips, sidebar panels and overlays. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #fff7e6;
+  --ink-dim: #cfc4e8;
+  --panel: rgba(24, 18, 52, 0.82);
+  --panel-edge: rgba(255, 209, 102, 0.35);
+  --gold: #ffd166;
+  --cyan: #5ee7ff;
+  --pink: #ff7ad9;
+}
+html, body { min-height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 520px at 18% -8%, rgba(94, 231, 255, 0.28), transparent 60%),
+    radial-gradient(900px 600px at 96% 0%, rgba(255, 122, 217, 0.24), transparent 55%),
+    radial-gradient(800px 700px at 50% 115%, rgba(255, 170, 60, 0.20), transparent 60%),
+    linear-gradient(160deg, #141033 0%, #1d1450 48%, #0c2b3e 100%);
+  padding: 10px 18px 6px;
+  overflow-x: hidden;
+}
+#app { max-width: 1280px; margin: 0 auto; }
+
+/* ---------- HUD ---------- */
+#hud {
+  display: flex; justify-content: space-between; align-items: center; gap: 18px;
+  padding: 4px 4px 9px;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark {
+  width: 46px; height: 46px; border-radius: 14px; flex: none;
+  background:
+    radial-gradient(circle at 50% 42%, #fff3c4 0 18%, #ffd166 34%, rgba(255, 150, 60, 0.0) 72%),
+    linear-gradient(150deg, #3b2a7a, #123a52);
+  border: 2px solid var(--panel-edge);
+  box-shadow: 0 0 22px rgba(255, 209, 102, 0.45), inset 0 0 12px rgba(255, 209, 102, 0.35);
+}
+.brand h1 {
+  font-size: 30px; letter-spacing: 3px; line-height: 1;
+  background: linear-gradient(92deg, #fff3c4, var(--gold) 45%, var(--pink));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 2px 18px rgba(255, 170, 60, 0.25);
+}
+.brand p { color: var(--ink-dim); font-size: 14px; margin-top: 4px; letter-spacing: 0.6px; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.chip {
+  min-width: 104px; text-align: center; padding: 7px 12px 8px; border-radius: 14px;
+  background: var(--panel); border: 1.5px solid var(--panel-edge);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.chip-label { display: block; font-size: 11px; letter-spacing: 2.2px; color: var(--ink-dim); }
+.chip strong { font-size: 24px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.shard-chip strong { color: var(--pink); }
+.par-chip strong { color: var(--cyan); }
+
+/* ---------- Stage ---------- */
+#stage { display: flex; gap: 16px; align-items: stretch; }
+#board-wrap {
+  position: relative; flex: 1 1 auto; border-radius: 22px; overflow: hidden;
+  border: 2px solid rgba(255, 209, 102, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(20, 14, 54, 0.55),
+    0 0 44px rgba(94, 231, 255, 0.18);
+  background: #171038;
+}
+#board { display: block; width: 100%; height: auto; }
+#toast {
+  position: absolute; left: 50%; top: 22px; transform: translate(-50%, -8px);
+  padding: 10px 22px; border-radius: 999px; font-size: 19px; font-weight: 700;
+  background: rgba(16, 10, 42, 0.88); border: 1.5px solid var(--gold); color: #ffe9ad;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s;
+  white-space: nowrap; z-index: 5;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Overlay ---------- */
+#overlay {
+  position: absolute; inset: 0; z-index: 6; display: flex;
+  align-items: center; justify-content: center;
+  background: radial-gradient(720px 460px at 50% 42%, rgba(20, 12, 54, 0.30), rgba(10, 6, 32, 0.78));
+}
+#overlay.hidden { display: none; }
+.overlay-card { text-align: center; max-width: 640px; padding: 26px 34px; }
+.eyebrow { letter-spacing: 4px; font-size: 13px; color: var(--cyan); font-weight: 700; }
+.overlay-card h2 {
+  font-size: 84px; line-height: 0.98; letter-spacing: 2px; margin: 10px 0 14px;
+  background: linear-gradient(180deg, #fff8dc 8%, var(--gold) 46%, #ff9a3c 72%, var(--pink));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(255, 150, 60, 0.45));
+}
+.overlay-card p { font-size: 17.5px; line-height: 1.55; color: #f3ecff; }
+#overlay-stats { margin: 14px 0 4px; font-size: 18px; line-height: 1.7; color: #ffe9ad; }
+#overlay-stats .grade {
+  display: inline-block; font-size: 54px; font-weight: 900; line-height: 1;
+  color: var(--gold); text-shadow: 0 0 26px rgba(255, 209, 102, 0.75); vertical-align: middle;
+}
+#overlay-button {
+  margin-top: 20px; font: inherit; font-size: 23px; font-weight: 800; cursor: pointer;
+  color: #2a1503; padding: 15px 44px; border: none; border-radius: 999px;
+  background: linear-gradient(180deg, #ffe9ad, var(--gold) 55%, #ff9a3c);
+  box-shadow: 0 12px 34px rgba(255, 160, 50, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.75);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+#overlay-button:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 18px 42px rgba(255, 160, 50, 0.65); }
+.controls-line { margin-top: 18px; font-size: 14.5px !important; color: var(--ink-dim) !important; }
+kbd {
+  font-family: inherit; font-size: 0.86em; padding: 2px 8px; border-radius: 7px;
+  background: rgba(255, 255, 255, 0.13); border: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom-width: 3px; color: #fff;
+}
+
+/* ---------- Sidebar ---------- */
+#sidebar { width: 292px; flex: none; display: flex; flex-direction: column; gap: 14px; }
+.panel {
+  background: var(--panel); border: 1.5px solid var(--panel-edge); border-radius: 18px;
+  padding: 11px 15px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+.panel-head h3 { font-size: 18px; letter-spacing: 0.4px; }
+.panel-head span { font-size: 13px; color: var(--cyan); font-weight: 700; }
+#minimap {
+  display: block; width: 100%; height: auto; border-radius: 12px;
+  border: 1.5px solid rgba(94, 231, 255, 0.4); background: #0d0930;
+}
+.panel-note { font-size: 12.5px; color: var(--ink-dim); margin-top: 6px; line-height: 1.4; }
+.legend { list-style: none; font-size: 14.5px; line-height: 1.4; }
+.legend li { display: flex; align-items: center; gap: 10px; padding: 2.5px 0; }
+.swatch { width: 18px; height: 18px; border-radius: 6px; flex: none; border: 1.5px solid rgba(255,255,255,0.5); }
+.swatch.gate { background: radial-gradient(circle, #fff3c4, #ffb03a); box-shadow: 0 0 10px #ffb03a; }
+.swatch.shard { background: linear-gradient(135deg, #ffd6f4, var(--pink)); transform: rotate(45deg) scale(0.82); }
+.swatch.shade { background: radial-gradient(circle at 38% 34%, #8f7bff, #2a1a63); border-radius: 50% 50% 42% 42%; }
+.swatch.thorn { background: repeating-linear-gradient(45deg, #7ee08a 0 4px, #1d5c33 4px 8px); }
+.meter-label {
+  display: flex; justify-content: space-between; font-size: 13px;
+  color: var(--ink-dim); margin: 8px 0 4px; letter-spacing: 0.4px;
+}
+.meter { height: 11px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+.meter > div {
+  height: 100%; width: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #ff9a3c, var(--gold), #fff3c4);
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.8); transition: width 0.15s linear;
+}
+.dash-meter > div { background: linear-gradient(90deg, #2bb7ff, var(--cyan), #d9fbff); box-shadow: 0 0 12px rgba(94,231,255,0.8); }
+.buttons-panel { display: flex; flex-direction: column; gap: 7px; }
+.buttons-panel button {
+  font: inherit; font-size: 15.5px; font-weight: 700; text-align: left; cursor: pointer;
+  color: var(--ink); padding: 8px 14px; border-radius: 13px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));
+  border: 1.5px solid rgba(255, 209, 102, 0.4); transition: transform 0.1s, background 0.15s;
+}
+.buttons-panel button:hover { background: linear-gradient(180deg, rgba(255,209,102,0.32), rgba(255,154,60,0.16)); transform: translateY(-1px); }
+.buttons-panel button small { float: right; color: var(--ink-dim); font-weight: 600; }
+.button-row { display: flex; gap: 9px; }
+.button-row button { flex: 1; text-align: center; padding: 10px 4px; font-size: 14.5px; }
+.seed-line { font-size: 13px; color: var(--ink-dim); text-align: center; margin-top: 2px; }
+
+/* ---------- Footer ---------- */
+#footbar {
+  display: flex; gap: 22px; flex-wrap: wrap; align-items: center;
+  padding: 8px 6px 2px; font-size: 13.5px; color: var(--ink-dim);
+}
+.foot-goal { margin-left: auto; color: #ffe9ad; font-weight: 600; }
+@media (max-width: 980px) {
+  #stage { flex-direction: column; }
+  #sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; }
+  .panel { flex: 1 1 260px; }
+  .overlay-card h2 { font-size: 56px; }
+}
